@@ -17,9 +17,6 @@ def main() -> None:
     parser.add_argument("--query-prompt", help="Имя префикса для запросов из карточки модели")
     parser.add_argument("--document-prompt", help="Имя префикса для документов из карточки модели")
     parser.add_argument("--documents", type=Path, default=Path("data/documents"))
-    parser.add_argument(
-        "--text-only", action="store_true", help="Только текст для EmbeddingGemma 2"
-    )
     parser.add_argument("--local-files-only", action="store_true", help="Использовать кэш без сети")
     args = parser.parse_args()
 
@@ -36,7 +33,6 @@ def main() -> None:
         args.model,
         query_prompt_name=args.query_prompt,
         document_prompt_name=args.document_prompt,
-        config_kwargs={"vision_config": None, "audio_config": None} if args.text_only else None,
         local_files_only=args.local_files_only,
     )
     load_seconds = perf_counter() - start

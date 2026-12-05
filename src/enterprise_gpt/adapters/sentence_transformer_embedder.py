@@ -15,7 +15,6 @@ class SentenceTransformerEmbedder:
         *,
         query_prompt_name: str | None = None,
         document_prompt_name: str | None = None,
-        config_kwargs: dict[str, object] | None = None,
         local_files_only: bool = False,
     ) -> None:
         self._model = SentenceTransformer(
@@ -23,7 +22,6 @@ class SentenceTransformerEmbedder:
             device="cpu",
             local_files_only=local_files_only,
             model_kwargs={"use_safetensors": True},
-            config_kwargs=config_kwargs,
         )
         self._query_prompt_name = query_prompt_name
         self._document_prompt_name = document_prompt_name

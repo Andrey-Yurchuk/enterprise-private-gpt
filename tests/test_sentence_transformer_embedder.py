@@ -24,7 +24,6 @@ def test_query_and_documents_use_distinct_prompts() -> None:
         device="cpu",
         local_files_only=True,
         model_kwargs={"use_safetensors": True},
-        config_kwargs=None,
     )
     query_call, document_call = model.return_value.encode.call_args_list
     assert query_call.args == (["отпуск"],)
@@ -37,9 +36,7 @@ def test_query_and_documents_use_distinct_prompts() -> None:
 def test_documents_can_disable_model_default_prompt_and_skip_empty_input() -> None:
     with patch.object(sentence_transformer_embedder, "SentenceTransformer") as model:
         model.return_value.encode.return_value = np.array([[1.0]])
-        embedder = SentenceTransformerEmbedder(
-            "Qwen/Qwen3-Embedding-0.6B", query_prompt_name="query"
-        )
+        embedder = SentenceTransformerEmbedder("test/embedding-model", query_prompt_name="query")
 
         assert embedder.embed_documents([]) == []
         model.return_value.encode.assert_not_called()
