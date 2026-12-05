@@ -1,0 +1,36 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Секреты и локальные настройки ---
+.env
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- AI-инструменты (Cursor, Claude Code, MCP) ---
+.cursor/
+.cursorignore
+AGENTS.md
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# --- Локальные файлы ---
+docs/
+
+# --- Данные: в git только документы базы знаний ---
+data/*
+!data/documents/
+!data/.gitkeep

@@ -1,0 +1,34 @@
+# Зависимости проекта (Python 3.12)
+
+# CPU-сборка PyTorch
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+
+# Эмбеддинги: загрузка моделей с Hugging Face и векторизация текста
+sentence-transformers==6.2.0
+transformers==5.22.2
+
+# Нарезка документов на чанки (RecursiveCharacterTextSplitter)
+langchain-text-splitters==1.1.3
+
+# Извлечение текста из PDF
+pypdf==7.0.0
+
+# Клиент векторной БД Qdrant
+qdrant-client==1.20.0
+
+# Клиент локальной LLM (Ollama): ответы и метрики скорости
+ollama==0.6.3
+
+# Веб-интерфейс чата
+gradio==6.31.0
+
+# Настройки из переменных окружения и .env
+pydantic-settings==2.16.2
+
+# Тестовые вопросы в YAML
+PyYAML==6.0.3
+
+# Тесты и линтер
+pytest==9.2.0
+ruff==0.17.4
