@@ -3,10 +3,8 @@
 from collections.abc import Sequence
 from pathlib import Path
 from time import perf_counter
-from typing import TypedDict, cast
 from uuid import uuid4
 
-import yaml
 from qdrant_client import QdrantClient
 
 from enterprise_gpt.adapters.embedding_model import EMBEDDING_MODEL, build_embedder
@@ -19,45 +17,21 @@ from enterprise_gpt.application.retrieval_metrics import (
     mean_reciprocal_rank,
     relevant_ranks,
 )
+from enterprise_gpt.entrypoints.evaluation_questions import (
+    EvaluationQuestion,
+    load_evaluation_questions,
+)
 
 TOP_K = (1, 3, 5)
 CHUNK_SIZES = (500, 800, 1200)
 CHUNK_OVERLAP = 120
 
 
-class RetrievalQuestion(TypedDict):
-    id: str
-    type: str
-    question: str
-    expected_sources: list[str]
-    expected_facts: list[str]
-
-
-def load_questions(path: Path) -> list[RetrievalQuestion]:
-    try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as error:
-        raise ValueError(f"Ошибка чтения YAML {path}: {error}") from error
-    if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
-        raise ValueError(f"В {path} должен быть список вопросов")
-
-    questions = [item for item in data if item.get("type") in ("in_base", "conflict")]
+def load_questions(path: Path) -> list[EvaluationQuestion]:
+    questions = [item for item in load_evaluation_questions(path) if item["type"] != "out_of_base"]
     if not questions:
         raise ValueError(f"В {path} нет вопросов с эталонными источниками")
-    for item in questions:
-        for key in ("id", "question"):
-            value = item.get(key)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"У эталонного вопроса в {path} отсутствует поле {key}")
-        for key in ("expected_sources", "expected_facts"):
-            value = item.get(key)
-            if (
-                not isinstance(value, list)
-                or not value
-                or not all(isinstance(entry, str) and entry.strip() for entry in value)
-            ):
-                raise ValueError(f"Вопрос {item['id']} должен содержать непустой список {key}")
-    return cast("list[RetrievalQuestion]", questions)
+    return questions
 
 
 def evaluate_retrieval(client: QdrantClient, paths: Sequence[Path]) -> str:

@@ -27,6 +27,7 @@ def main() -> None:
     ask.add_argument("question")
     ask.add_argument("--top-k", type=int, default=4)
     commands.add_parser("eval-retrieval", help="Измерить качество поиска")
+    commands.add_parser("eval", help="Проверить ответы и сравнить значения Top-K")
     args = parser.parse_args()
 
     question_parser = {"search": search, "ask": ask}.get(args.command)
@@ -39,8 +40,12 @@ def main() -> None:
     try:
         settings = Settings()
         with closing(QdrantClient(url=settings.qdrant_url)) as client:
-            if question_parser is not None and not client.collection_exists(COLLECTION_NAME):
-                question_parser.error("Индекс ещё не создан. Сначала выполни команду ingest")
+            if (
+                question_parser is not None or args.command == "eval"
+            ) and not client.collection_exists(COLLECTION_NAME):
+                (question_parser or parser).error(
+                    "Индекс ещё не создан. Сначала выполни команду ingest"
+                )
 
             if args.command == "eval-retrieval":
                 from enterprise_gpt.entrypoints.retrieval_eval import evaluate_retrieval
@@ -59,11 +64,16 @@ def main() -> None:
 
 
 def _run_command(args: argparse.Namespace, store: QdrantVectorStore, settings: Settings) -> None:
-    if args.command == "ask":
+    if args.command in {"ask", "eval"}:
         from enterprise_gpt.container import build_answer_question
 
-        answer = build_answer_question(settings, store).execute(args.question, top_k=args.top_k)
-        _print_answer(answer)
+        scenario = build_answer_question(settings, store)
+        if args.command == "eval":
+            from enterprise_gpt.entrypoints.rag_eval import run_evaluation
+
+            run_evaluation(scenario, settings.ollama_model)
+        else:
+            _print_answer(scenario.execute(args.question, top_k=args.top_k))
         return
 
     # Загружаем тяжёлые зависимости только после разбора команды и её параметров
