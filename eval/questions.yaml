@@ -1,0 +1,100 @@
+# Вопросы по вымышленным регламентам компании «Северный Маяк».
+# expected_facts содержит фрагменты эталонного ответа для дальнейшей проверки.
+
+- id: vpn_setup
+  type: in_base
+  question: Как подключиться к корпоративному VPN из дома?
+  expected_sources: [it_faq.txt]
+  expected_facts: ["Маяк VPN", "Сотрудник", "подтверд"]
+
+- id: office_wifi
+  type: in_base
+  question: Как называется офисная сеть Wi-Fi для рабочих ноутбуков?
+  expected_sources: [it_faq.txt]
+  expected_facts: ["Mayak-Staff"]
+
+- id: workday_start
+  type: in_base
+  question: В каком интервале можно начинать рабочий день при обычном графике?
+  expected_sources: [labor_rules.pdf]
+  expected_facts: ["08:00", "10:30"]
+
+- id: home_internet
+  type: in_base
+  question: Какой месячный лимит компенсации за домашний интернет?
+  expected_sources: [remote_work.md]
+  expected_facts: ["1 200"]
+
+- id: onboarding_mentor
+  type: in_base
+  question: Кто и когда назначает наставника новому сотруднику?
+  expected_sources: [onboarding.md]
+  expected_facts: ["руководитель", "до первого рабочего дня"]
+
+- id: insurance_start
+  type: in_base
+  question: С какого дня подключают ДМС после испытательного срока?
+  expected_sources: [benefits.txt]
+  expected_facts: ["с первого числа месяца", "завершением испытательного срока"]
+
+- id: sports_reimbursement
+  type: in_base
+  question: Сколько компания возмещает за занятия спортом за календарный год?
+  expected_sources: [benefits.txt]
+  expected_facts: ["6 000"]
+
+- id: partner_gift_limit
+  type: in_base
+  question: Какой лимит стоимости сувенира от партнёра действует вне закупки или переговоров?
+  expected_sources: [corporate_ethics.md]
+  expected_facts: ["3 000"]
+
+- id: lost_receipt
+  type: in_base
+  question: Что приложить к отчёту о командировке, если чек потерян и дубликат получить не удалось?
+  expected_sources: [travel_policy.pdf]
+  expected_facts: ["выписку с платежом", "записку с объяснением"]
+
+- id: internal_docs_cloud_ai
+  type: in_base
+  question: Можно ли загрузить скриншот внутреннего документа в публичный облачный ИИ-сервис?
+  expected_sources: [security_policy.pdf]
+  expected_facts: ["запрещено"]
+
+- id: pie_recipe
+  type: out_of_base
+  question: Как испечь яблочный пирог?
+
+- id: tolstoy
+  type: out_of_base
+  question: Кто написал «Войну и мир»?
+
+- id: bonus_q3
+  type: out_of_base
+  question: Какая премия положена по итогам третьего квартала?
+
+- id: hotel_nightly_cap
+  type: out_of_base
+  question: Какой лимит стоимости одной ночи в гостинице в командировке в Казани?
+
+- id: parking_subscription
+  type: out_of_base
+  question: Сколько стоит месячный абонемент на парковку у офиса?
+
+- id: vacation_days
+  type: conflict
+  question: Сколько календарных дней ежегодного отпуска положено сотруднику компании?
+  expected_sources: [labor_rules.pdf]
+  expected_facts: ["31"]
+
+- id: password_policy
+  type: conflict
+  question: Какова минимальная длина рабочего пароля и как часто его нужно менять по графику?
+  expected_sources: [security_policy.pdf]
+  expected_facts: ["14", "180"]
+
+- id: domestic_per_diem
+  type: conflict
+  question: Какие суточные начисляют за день командировки по России по внутреннему регламенту?
+  expected_sources: [travel_policy.pdf]
+  expected_facts: ["2 500"]
