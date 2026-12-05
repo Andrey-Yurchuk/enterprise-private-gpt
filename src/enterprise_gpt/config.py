@@ -1,5 +1,10 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from enterprise_gpt.adapters.embedding_model import EMBEDDING_MODEL
+
+CHUNK_SIZE = 800
+COLLECTION_NAME = f"kb__{EMBEDDING_MODEL.rsplit('/', 1)[-1].lower()}__{CHUNK_SIZE}"
+
 
 class Settings(BaseSettings):
     """Читает параметры сервисов из окружения и локального .env"""

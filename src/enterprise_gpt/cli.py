@@ -8,15 +8,12 @@ from ollama import ResponseError
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
-from enterprise_gpt.adapters.embedding_model import EMBEDDING_MODEL, build_embedder
+from enterprise_gpt.adapters.embedding_model import build_embedder
 from enterprise_gpt.adapters.qdrant_store import QdrantVectorStore
 from enterprise_gpt.application.prompts import REFUSAL_TEXT
-from enterprise_gpt.config import Settings
+from enterprise_gpt.config import CHUNK_SIZE, COLLECTION_NAME, Settings
 from enterprise_gpt.domain.answer import Answer
 from enterprise_gpt.domain.chunk import Chunk
-
-CHUNK_SIZE = 800
-COLLECTION_NAME = f"kb__{EMBEDDING_MODEL.rsplit('/', 1)[-1].lower()}__{CHUNK_SIZE}"
 
 
 def main() -> None:

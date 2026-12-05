@@ -1,3 +1,4 @@
+from collections.abc import Generator
 from time import perf_counter
 
 from enterprise_gpt.application.ports.embedder import Embedder
@@ -17,6 +18,12 @@ class AnswerQuestion:
         self._llm = llm
 
     def execute(self, question: str, *, top_k: int) -> Answer:
+        return next(self._answers(question, top_k=top_k, stream=False))
+
+    def stream(self, question: str, *, top_k: int) -> Generator[Answer, None, None]:
+        return self._answers(question, top_k=top_k, stream=True)
+
+    def _answers(self, question: str, *, top_k: int, stream: bool) -> Generator[Answer, None, None]:
         question = question.strip()
         if not question:
             raise ValueError("Вопрос должен содержать текст")
@@ -30,17 +37,21 @@ class AnswerQuestion:
         searched = perf_counter()
         system_prompt = build_system_prompt(found)
         generation_started = perf_counter()
-        generation = self._llm.generate(system=system_prompt, user=question)
-        generation_finished = perf_counter()
-
-        return Answer(
-            text=generation.text,
-            sources=tuple(found),
-            timings=AnswerTimings(
-                embedding_seconds=embedded - started,
-                search_seconds=searched - embedded,
-                llm_seconds=generation_finished - generation_started,
-                prefill_seconds=generation.prefill_seconds,
-                decode_seconds=generation.decode_seconds,
-            ),
+        generations = (
+            self._llm.stream(system=system_prompt, user=question)
+            if stream
+            else (self._llm.generate(system=system_prompt, user=question),)
         )
+        sources = tuple(found)
+        for generation in generations:
+            yield Answer(
+                text=generation.text,
+                sources=sources,
+                timings=AnswerTimings(
+                    embedding_seconds=embedded - started,
+                    search_seconds=searched - embedded,
+                    llm_seconds=perf_counter() - generation_started,
+                    prefill_seconds=generation.prefill_seconds,
+                    decode_seconds=generation.decode_seconds,
+                ),
+            )

@@ -50,3 +50,37 @@ def test_ollama_reports_empty_answer() -> None:
 
     with pytest.raises(ValueError, match="пустой ответ"):
         OllamaLLM(client, "qwen3.5:4b").generate(system="Контекст", user="Вопрос")
+
+
+def test_ollama_stream_keeps_partial_text_and_final_timings() -> None:
+    client = Mock(spec=Client)
+    client.chat.return_value = iter(
+        [
+            ChatResponse(message=Message(role="assistant", content="31"), done=False),
+            ChatResponse(message=Message(role="assistant", content=" день"), done=False),
+            ChatResponse(
+                message=Message(role="assistant", content="."),
+                done=True,
+                prompt_eval_duration=2_000_000_000,
+                eval_duration=500_000_000,
+            ),
+        ]
+    )
+
+    parts = list(OllamaLLM(client, "qwen3.5:4b").stream(system="Контекст", user="Вопрос"))
+
+    assert parts == [Generation("31"), Generation("31 день"), Generation("31 день.", 2.0, 0.5)]
+    assert client.chat.call_args.kwargs["stream"] is True
+
+
+def test_ollama_stream_reports_truncated_response() -> None:
+    client = Mock(spec=Client)
+    client.chat.return_value = iter(
+        [ChatResponse(message=Message(role="assistant", content="31"), done=False)]
+    )
+
+    parts = OllamaLLM(client, "qwen3.5:4b").stream(system="Контекст", user="Вопрос")
+
+    assert next(parts).text == "31"
+    with pytest.raises(ValueError, match="до окончания ответа"):
+        next(parts)

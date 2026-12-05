@@ -1,0 +1,169 @@
+body {
+    background-color: #145956 !important;
+    background-image:
+        linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+}
+
+gradio-app {
+    background: transparent !important;
+}
+
+.gradio-container {
+    --body-text-color: #15191f;
+    --body-text-color-subdued: #3d4653;
+    --block-label-text-color: #15191f;
+    --block-label-background-fill: transparent;
+    --block-background-fill: #d3d5d9;
+    --input-background-fill: #fff;
+    --input-text-color: #15191f;
+    --chatbot-background-fill: #f9f8f2;
+    --chatbot-bubble-background-fill: #f4f3ed;
+    --chatbot-bubble-background-fill-user: #e2e8f4;
+    --chatbot-bubble-border-color: #9298a0;
+    --slider-color: #1b3d79;
+    color-scheme: light;
+    width: 100% !important;
+    max-width: 990px !important;
+    margin: 0 auto !important;
+    padding: clamp(12px, 3.4vh, 30px) clamp(10px, 4vw, 36px) !important;
+    background: transparent !important;
+}
+
+.gradio-container > .app {
+    width: 100%;
+    padding: 0 !important;
+}
+
+.gradio-container main.contain {
+    width: 100%;
+}
+
+#retro-window {
+    width: 100%;
+    padding: clamp(6px, 1.4vw, 12px);
+    gap: 10px;
+    background: #d3d5d9;
+    color: #15191f;
+    border: 2px solid;
+    border-color: #fafbfc #42474f #42474f #fafbfc;
+    box-shadow: 5px 5px 0 #103835;
+}
+
+#retro-window :is(#chat-header, #top-k, #chat-transcript, #chat-input, input, textarea, button) {
+    border-radius: 0;
+}
+
+#chat-header {
+    padding: 0;
+    background: transparent;
+}
+
+#chat-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, #102757, #254b81);
+    color: #fff;
+    font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+#chat-header h1::before {
+    content: "";
+    flex: 0 0 13px;
+    height: 11px;
+    border: 1px solid #ecf1fc;
+    background: linear-gradient(#ecf1fc 0 2px, transparent 2px);
+    box-shadow: 2px 2px 0 #0b1c42;
+}
+
+#chat-header p {
+    margin: 6px 0 0;
+    padding: 4px 5px;
+    color: #303943;
+    font-size: 0.88rem;
+}
+
+#top-k {
+    padding: 7px 10px;
+    border: 1px solid;
+    border-color: #a2a7af #f7f8f9 #f7f8f9 #a2a7af;
+    background: #dfe1e4;
+}
+
+#top-k :is(label, [data-testid="block-info"], .min_value, .max_value) {
+    color: #273345;
+    background: transparent;
+}
+
+#top-k input[type="range"] {
+    accent-color: #234a81;
+}
+
+#chat-transcript {
+    height: clamp(220px, calc(100dvh - 315px), 430px) !important;
+    background: #f9f8f2;
+    border: 2px solid;
+    border-color: #555b64 #f9fafc #f9fafc #555b64;
+    font-family: "Courier New", monospace;
+}
+
+#chat-transcript :is([data-testid="bot"], [data-testid="user"], .placeholder) :is(.prose, .md) {
+    font-family: "Courier New", monospace;
+    color: #15191f;
+    overflow-wrap: anywhere;
+}
+
+#chat-transcript :is([data-testid="bot"], [data-testid="user"]) .message {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#chat-input {
+    background: #d3d5d9;
+    border: 0;
+    padding: 0;
+}
+
+#chat-input textarea,
+#top-k input[type="number"] {
+    color: #15191f;
+    background: #fff;
+    border: 1px solid;
+    border-color: #585d65 #fff #fff #585d65;
+}
+
+#chat-input textarea::placeholder {
+    color: #525960;
+}
+
+#retro-window button:not([disabled]) {
+    border: 1px solid;
+    border-color: #fff #5e626a #5e626a #fff;
+    color: #152542;
+    background: #e0e2e6;
+    box-shadow: none;
+}
+
+#retro-window button:not([disabled]):hover {
+    background: #eff0f3;
+}
+
+#retro-window button:not([disabled]):active {
+    border-color: #5e626a #fff #fff #5e626a;
+}
+
+#retro-window :is(button, input, textarea):focus-visible {
+    outline: 2px solid #1b3d79;
+    outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+    #retro-window { gap: 7px; }
+    #chat-transcript { height: min(420px, 55dvh) !important; }
+}
