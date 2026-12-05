@@ -8,6 +8,9 @@ requires-python = ">=3.12"
 pythonpath = ["src"]
 testpaths = ["tests"]
 
+[tool.basedpyright]
+extraPaths = ["src"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
